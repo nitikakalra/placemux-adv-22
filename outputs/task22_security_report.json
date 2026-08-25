@@ -1,0 +1,34 @@
+{
+  "task": "PlaceMux Task 22",
+  "title": "Security Hardening, Threat Model & Pen-Test Remediation",
+  "timestamp": "2026-08-25T07:35:11.594066+00:00",
+  "results": {
+    "keyword_stuffing": {
+      "candidate_id": "ATTACK-CANDIDATE-001",
+      "original_score": 0.9,
+      "adjusted_score": 0.9,
+      "security_risk": 0.0,
+      "security_reason": "NORMAL_TEXT",
+      "decision": "ALLOW",
+      "stuffing_analysis": {
+        "is_suspicious": false,
+        "reason": "NORMAL_TEXT",
+        "risk_score": 0.0,
+        "token_count": 23,
+        "meaningful_token_count": 23,
+        "unique_token_count": 4,
+        "repetition_ratio": 0.0,
+        "repeated_terms": []
+      }
+    },
+    "model_extraction": {
+      "client_id": "ATTACKER-001",
+      "request_count": 30,
+      "unique_queries": 1,
+      "repeated_queries": 29,
+      "risk_score": 1.0,
+      "status": "BLOCKED",
+      "reason": "MODEL_EXTRACTION_OR_SCRAPING_RISK"
+    }
+  }
+}

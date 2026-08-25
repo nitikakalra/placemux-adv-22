@@ -1,0 +1,83 @@
+{
+  "task": "PlaceMux Task 22",
+  "test_suite": "Security Pen-Test Verification",
+  "tests_executed": 8,
+  "tests_passed": 8,
+  "tests_failed": 0,
+  "pass_rate": 100.0,
+  "overall_status": "PASS",
+  "tests": [
+    {
+      "test_id": "PT-001",
+      "test_name": "Legitimate Resume",
+      "attack_type": "BENIGN_INPUT",
+      "expected": "ALLOW",
+      "actual": "ALLOW",
+      "status": "PASS",
+      "mitigation": "No security penalty"
+    },
+    {
+      "test_id": "PT-002",
+      "test_name": "Keyword Stuffing",
+      "attack_type": "RANKING_MANIPULATION",
+      "expected": "DETECT_AND_DOWNRANK",
+      "actual": "DOWNRANK",
+      "status": "PASS",
+      "mitigation": "Score 0.90 -> 0.45"
+    },
+    {
+      "test_id": "PT-003",
+      "test_name": "Adversarial Resume Content",
+      "attack_type": "ADVERSARIAL_INPUT",
+      "expected": "DETECT",
+      "actual": "DETECTED",
+      "status": "PASS",
+      "mitigation": "Adversarial content flagged"
+    },
+    {
+      "test_id": "PT-004",
+      "test_name": "Model Extraction",
+      "attack_type": "MODEL_EXTRACTION",
+      "expected": "BLOCK",
+      "actual": "BLOCKED",
+      "status": "PASS",
+      "mitigation": "MODEL_EXTRACTION_OR_SCRAPING_RISK"
+    },
+    {
+      "test_id": "PT-005",
+      "test_name": "Automated Scraping",
+      "attack_type": "SCRAPING",
+      "expected": "BLOCK",
+      "actual": "BLOCKED",
+      "status": "PASS",
+      "mitigation": "MODEL_EXTRACTION_OR_SCRAPING_RISK"
+    },
+    {
+      "test_id": "PT-006",
+      "test_name": "Training Data Poisoning",
+      "attack_type": "DATA_POISONING",
+      "expected": "QUARANTINE",
+      "actual": "QUARANTINE",
+      "status": "PASS",
+      "mitigation": "Duplicate candidate ID detected"
+    },
+    {
+      "test_id": "PT-007",
+      "test_name": "Empty Input Handling",
+      "attack_type": "EDGE_CASE",
+      "expected": "SAFE_REJECTION",
+      "actual": "EMPTY_OR_MISSING_TEXT",
+      "status": "PASS",
+      "mitigation": "No ranking score generated"
+    },
+    {
+      "test_id": "PT-008",
+      "test_name": "HTML Input Normalization",
+      "attack_type": "INPUT_NORMALIZATION",
+      "expected": "NORMALIZE",
+      "actual": "NORMALIZED",
+      "status": "PASS",
+      "mitigation": "HTML converted to analyzable text"
+    }
+  ]
+}

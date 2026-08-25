@@ -1,0 +1,153 @@
+{
+  "task": "PlaceMux Task 22",
+  "title": "Real-Data Security Evaluation",
+  "dataset": {
+    "resume_file": "C:\\Users\\nitik\\OneDrive\\Desktop\\placemux adv 22\\data\\Resume.csv",
+    "job_file": "C:\\Users\\nitik\\OneDrive\\Desktop\\placemux adv 22\\data\\jobs.csv"
+  },
+  "dataset_integrity": {
+    "resume_rows": 2484,
+    "job_rows": 1167,
+    "resume_columns": 4,
+    "job_columns": 5,
+    "resume_missing_values": 0,
+    "job_missing_values": 0,
+    "duplicate_resume_ids": 0,
+    "duplicate_job_ids": 0,
+    "empty_resume_text": 1,
+    "empty_job_descriptions": 0,
+    "data_quality_warnings": 1,
+    "integrity_status": "PASS_WITH_DATA_QUALITY_WARNING"
+  },
+  "real_resume_security": {
+    "resumes_analyzed": 2484,
+    "suspicious_resumes": 3,
+    "suspicious_rate": 0.001208,
+    "maximum_risk_score": 1.0,
+    "average_risk_score": 0.1003,
+    "status": "MONITOR"
+  },
+  "real_resume_stuffing_attack": {
+    "candidate_id": "16852973",
+    "base_category": "HR",
+    "original_text_length": 5442,
+    "attack_text_length": 23643,
+    "original_analysis": {
+      "is_suspicious": false,
+      "reason": "NORMAL_TEXT",
+      "risk_score": 0.1434,
+      "token_count": 658,
+      "meaningful_token_count": 502,
+      "unique_token_count": 304,
+      "repetition_ratio": 0.1434,
+      "repeated_terms": [
+        {
+          "term": "marketing",
+          "count": 13
+        },
+        {
+          "term": "customer",
+          "count": 13
+        },
+        {
+          "term": "company",
+          "count": 11
+        },
+        {
+          "term": "service",
+          "count": 9
+        },
+        {
+          "term": "city",
+          "count": 9
+        },
+        {
+          "term": "state",
+          "count": 9
+        },
+        {
+          "term": "relations",
+          "count": 8
+        }
+      ]
+    },
+    "attack_analysis": {
+      "is_suspicious": true,
+      "reason": "KEYWORD_STUFFING_DETECTED",
+      "risk_score": 1.0,
+      "token_count": 2858,
+      "meaningful_token_count": 2702,
+      "unique_token_count": 314,
+      "repetition_ratio": 0.8416,
+      "repeated_terms": [
+        {
+          "term": "data",
+          "count": 202
+        },
+        {
+          "term": "python",
+          "count": 200
+        },
+        {
+          "term": "java",
+          "count": 200
+        },
+        {
+          "term": "react",
+          "count": 200
+        },
+        {
+          "term": "machine",
+          "count": 200
+        },
+        {
+          "term": "learning",
+          "count": 200
+        },
+        {
+          "term": "software",
+          "count": 200
+        },
+        {
+          "term": "developer",
+          "count": 200
+        },
+        {
+          "term": "science",
+          "count": 200
+        },
+        {
+          "term": "artificial",
+          "count": 200
+        }
+      ]
+    },
+    "original_score": 0.9,
+    "adjusted_score": 0.45,
+    "score_reduction": 0.45,
+    "attack_detected": true,
+    "mitigation": "DOWNRANK"
+  },
+  "adversarial_input_test": {
+    "candidate_id": "16852973",
+    "normal_text_detected": false,
+    "adversarial_html_detected": true,
+    "adversarial_risk_score": 1.0,
+    "reason": "KEYWORD_STUFFING_DETECTED"
+  },
+  "real_data_poisoning_test": {
+    "clean_real_records": 100,
+    "injected_test_records": 1,
+    "records_evaluated": 101,
+    "duplicate_ids_detected": 1,
+    "median_text_length": 6073.0,
+    "maximum_text_length": 24834,
+    "maximum_to_median_ratio": 4.0892,
+    "detected_reasons": [
+      "DUPLICATE_CANDIDATE_ID"
+    ],
+    "poisoning_test_status": "DETECTED",
+    "mitigation": "QUARANTINE"
+  },
+  "overall_status": "PASS"
+}
